@@ -1,480 +1,304 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Keamanan: Content Security Policy membatasi sumber skrip & media agar aman dari injeksi XSS -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
-  <meta name="referrer" content="no-referrer">
-  <title>MCPE Vault — Katalog Addon, Shader & Texture Pack</title>
-  <style>
-    :root {
-      --bg-main: #0d1117;
-      --bg-surface: #161b22;
-      --bg-elevated: #21262d;
-      --border: #30363d;
-      --text-primary: #f0f6fc;
-      --text-secondary: #8b949e;
-      --accent: #2ea043;
-      --accent-hover: #3fb950;
-      --badge-bg: rgba(56, 139, 253, 0.15);
-      --badge-text: #58a6ff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rak. — pack Bedrock</title>
+<style>
+  :root{
+    --bg:#101112;
+    --surface:#16181a;
+    --surface-2:#1b1e20;
+    --line:#24272a;
+    --text:#d3cfc5;
+    --strong:#ece8df;
+    --muted:#85867f;
+    --faint:#54564f;
+    --accent:#a3b18a;
+    --accent-soft:rgba(163,177,138,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;min-height:100vh;
+    -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;
+  }
+  /* grain halus + cahaya samar di atas */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  body::after{
+    content:"";position:absolute;top:-180px;left:50%;width:620px;height:420px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(163,177,138,.10),transparent);
+    pointer-events:none;z-index:0;
+  }
+  button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
+  button{cursor:pointer}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.03em}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
+  /* top */
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:26px}
+  .wordmark{font-size:18px;color:var(--strong);letter-spacing:.01em;display:flex;align-items:center;gap:9px}
+  .wordmark i{
+    width:14px;height:14px;display:inline-block;border-radius:3px;
+    background:
+      linear-gradient(var(--bg),var(--bg)) 7px 7px/7px 7px no-repeat,
+      var(--accent);
+  }
+  .pill{
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  }
 
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(13, 17, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-    .nav-inner {
-      max-width: 1100px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand span { color: var(--accent-hover); }
-    .shield-badge {
-      font-size: 0.72rem;
-      background: rgba(46, 160, 67, 0.15);
-      color: var(--accent-hover);
-      border: 1px solid rgba(46, 160, 67, 0.4);
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-weight: 600;
-    }
+  /* intro */
+  .intro{padding:60px 0 8px}
+  h1{
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-weight:400;font-size:clamp(28px,6vw,38px);line-height:1.18;color:var(--strong);letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .intro p{color:var(--muted);margin-top:12px;max-width:380px}
 
-    /* Hero & Search */
-    .hero {
-      max-width: 1100px;
-      margin: 28px auto 20px;
-      padding: 0 20px;
-    }
-    .hero h1 { font-size: 1.75rem; margin-bottom: 6px; }
-    .hero p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+  /* search */
+  .search{
+    margin-top:30px;display:flex;align-items:center;gap:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .search:focus-within{border-color:#3b4038;box-shadow:0 0 0 4px var(--accent-soft)}
+  .search svg{width:17px;height:17px;flex:none;stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round}
+  .search input{width:100%;padding:15px 0;font-size:16px;color:var(--strong)}
+  .search input::placeholder{color:var(--faint)}
+  .x{display:none;color:var(--faint);font-size:13px;padding:4px}
+  .x.show{display:block}
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .search-box {
-      position: relative;
-      width: 100%;
-    }
-    .search-box input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 13px 16px 13px 42px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .search-box input:focus { border-color: var(--accent-hover); }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin-top:16px}
+  .tab{
+    color:var(--muted);font-size:13.5px;padding:7px 15px;border-radius:999px;
+    border:1px solid transparent;transition:color .2s,background .2s,border-color .2s;
+  }
+  .tab:hover{color:var(--text)}
+  .tab.on{color:var(--strong);background:var(--surface-2);border-color:var(--line)}
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .filter-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--accent-hover);
-    }
+  /* featured */
+  .feat{
+    margin-top:36px;border:1px solid var(--line);border-radius:20px;padding:20px;
+    background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    display:flex;gap:18px;align-items:center;position:relative;overflow:hidden;
+  }
+  .feat .art{width:92px;height:92px;border-radius:16px}
+  .feat .label{color:var(--accent)}
+  .feat .name{font-family:Georgia,serif;font-size:21px;color:var(--strong);margin-top:2px;line-height:1.2}
+  .feat .desc{color:var(--muted);font-size:14px;margin-top:4px}
+  .feat .go{margin-top:12px}
+  @media (max-width:420px){
+    .feat{align-items:flex-start}
+    .feat .art{width:72px;height:72px}
+  }
 
-    /* Grid Katalog */
-    .container {
-      max-width: 1100px;
-      margin: 16px auto 60px;
-      padding: 0 20px;
-    }
-    .stats-bar {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
+  /* list */
+  .list-head{display:flex;justify-content:space-between;margin:40px 0 6px;color:var(--faint)}
+  .row{
+    display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:center;
+    padding:16px 0;border-top:1px solid var(--line);
+    animation:rise .5s both;
+  }
+  .row:last-child{border-bottom:1px solid var(--line)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .art{border-radius:12px;image-rendering:pixelated;display:block;background:#0d0e0f}
+  .row .art{width:60px;height:60px}
+  .name{color:var(--strong);font-size:16px;font-weight:500;transition:color .2s}
+  .row:hover .name{color:var(--accent)}
+  .desc{color:var(--muted);font-size:13.5px;margin-top:1px}
+  .meta{color:var(--faint);margin-top:6px}
+  .dl{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;transition:border-color .2s,background .2s;
+  }
+  .dl svg{width:17px;height:17px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dl:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn{
+    display:inline-flex;gap:8px;align-items:center;
+    background:var(--accent);color:#161a12;font-weight:600;font-size:13.5px;
+    padding:9px 16px;border-radius:999px;transition:filter .2s;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn svg{width:15px;height:15px;stroke:#161a12;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .empty{padding:48px 0;color:var(--faint);text-align:center;border-top:1px solid var(--line)}
 
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #484f58;
-    }
-    .thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #090c10;
-      overflow: hidden;
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .cat-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(13, 17, 23, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-    }
-    .mc-ver {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .file-size { color: var(--text-secondary); }
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .card-desc {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-      flex: 1;
-    }
-    .card-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .btn-download {
-      flex: 1;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .btn-download:hover { background: var(--accent-hover); }
-    .btn-detail {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-detail:hover { border-color: #8b949e; }
+  footer{padding:56px 0 48px;color:var(--faint);display:flex;justify-content:space-between}
 
-    /* Modal Detail */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 20px;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-    .modal-img {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-    .changelog-box {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin: 14px 0;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-    }
-  </style>
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:5;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+    padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-inner">
-      <div class="brand">MCPE<span>VAULT</span></div>
-      <div class="shield-badge">Direct & Verified Files</div>
-    </div>
+<div class="wrap">
+  <header class="top">
+    <div class="wordmark"><i></i>rak.</div>
+    <div class="pill mono">bedrock</div>
   </header>
 
-  <section class="hero">
-    <h1>Addon & Resource Pack Minecraft</h1>
-    <p>Unduh langsung tanpa iklan redirect. Semua file di-host aman dan siap pasang di Minecraft Bedrock.</p>
+  <section class="intro">
+    <h1>Pack pilihan untuk <em>Minecraft</em> Bedrock.</h1>
+    <p>Addon dan resource pack, langsung unduh.</p>
 
-    <div class="controls">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Cari nama addon, shader, atau fitur (misal: Tree Capitator)...">
-      </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="Cari pack…" autocomplete="off" aria-label="Cari pack">
+      <button class="x" id="x" aria-label="Hapus">✕</button>
+    </label>
 
-      <div class="filters" id="categoryFilters">
-        <button class="filter-btn active" data-cat="Semua">Semua</button>
-        <button class="filter-btn" data-cat="Addon">Addon</button>
-        <button class="filter-btn" data-cat="Animasi">Animasi</button>
-        <button class="filter-btn" data-cat="Shader">Shader</button>
-        <button class="filter-btn" data-cat="Texture">Texture</button>
-      </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-ext="all">Semua</button>
+      <button class="tab" data-ext="mcaddon">.mcaddon</button>
+      <button class="tab" data-ext="mcpack">.mcpack</button>
     </div>
+
+    <div id="featBox"></div>
   </section>
 
-  <main class="container">
-    <div class="stats-bar" id="statsText">Menampilkan 1 pack</div>
-    <div class="grid" id="addonGrid"></div>
-  </main>
+  <section>
+    <div class="list-head mono"><span id="count"></span><span>terbaru dulu</span></div>
+    <div id="list"></div>
+  </section>
 
-  <!-- Modal Pop-up Detail -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modalTitle">Judul Addon</h3>
-        <button class="close-btn" id="closeModal">&times;</button>
+  <footer class="mono"><span>rak.</span><span>2026</span></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ganti isi daftar ini sesuai pack kamu. isi "url" dengan link unduhan asli.
+  const items = [
+    { id:1, name:"Tidal Bloom",  ext:"mcaddon", ver:"2.1", mcpe:"1.21+", size:120, pal:"sage",  url:"", feat:true, desc:"Tanaman laut yang tumbuh pelan dan peka terhadap cahaya." },
+    { id:2, name:"Quiet Grove",  ext:"mcpack",  ver:"3.0", mcpe:"1.20+", size:64,  pal:"moss",  url:"", desc:"Tekstur dedaunan yang tenang dan nyaman dilihat lama." },
+    { id:3, name:"Ember Trail",  ext:"mcaddon", ver:"1.4", mcpe:"1.21+", size:340, pal:"clay",  url:"", desc:"Jejak api kecil yang muncul di setiap langkah." },
+    { id:4, name:"Lantern Walk", ext:"mcpack",  ver:"1.2", mcpe:"1.20+", size:210, pal:"sand",  url:"", desc:"Lentera yang berjalan mengikutimu di malam hari." },
+    { id:5, name:"Stone Echo",   ext:"mcaddon", ver:"1.8", mcpe:"1.21+", size:152, pal:"slate", url:"", desc:"Batu yang memantulkan suara dan memunculkan gema pelan." },
+    { id:6, name:"Moss Glimmer", ext:"mcpack",  ver:"1.1", mcpe:"1.19+", size:48,  pal:"moss",  url:"", desc:"Lumut berkilau tipis untuk dinding dan lantai alami." },
+    { id:7, name:"Brisk Harbor", ext:"mcaddon", ver:"2.0", mcpe:"1.21+", size:540, pal:"slate", url:"", desc:"Pelabuhan dengan pantulan air yang bergerak halus." },
+    { id:8, name:"Hollow Dawn",  ext:"mcpack",  ver:"1.0", mcpe:"1.20+", size:890, pal:"plum",  url:"", desc:"Cahaya fajar berkabut tipis di pagi hari." }
+  ];
+
+  // palet redup: [latar, gelap, tengah, terang]
+  const PAL = {
+    sage:  ["#1a1f19","#4d5e46","#7f9473","#b4c4a4"],
+    moss:  ["#171c15","#44563a","#6f8a56","#a2bb86"],
+    clay:  ["#201815","#6b4234","#a1654d","#d49a7f"],
+    sand:  ["#1f1c16","#675a3d","#a08c5e","#d3c294"],
+    slate: ["#151a1e","#3d4f5c","#6a8497","#a3bccb"],
+    plum:  ["#1c171b","#52405a","#85698f","#b99cc2"]
+  };
+
+  const $ = s => document.querySelector(s);
+  const state = { ext:"all", q:"" };
+  const fmtSize = kb => kb >= 1000 ? (kb/1000).toFixed(1)+" MB" : kb+" KB";
+
+  // pembuat ikon pixel simetris, unik per pack
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function paint(c, id, pal){
+    const N = 11, S = 8, p = PAL[pal], r = rng(id*7919+13);
+    c.width = c.height = N*S;
+    const g = c.getContext("2d");
+    g.fillStyle = p[0]; g.fillRect(0,0,N*S,N*S);
+    const half = Math.ceil(N/2);
+    for(let y=1;y<N-1;y++){
+      for(let x=1;x<half;x++){
+        const edge = Math.abs(y-N/2) / (N/2);
+        if(r() > .42 + edge*.28) {
+          const k = 1 + Math.floor(r()*3);
+          g.fillStyle = p[k];
+          g.fillRect(x*S,y*S,S,S);
+          g.fillRect((N-1-x)*S,y*S,S,S);
+        }
+      }
+    }
+  }
+  function mountArt(root){
+    root.querySelectorAll("canvas[data-id]").forEach(c => paint(c, +c.dataset.id, c.dataset.pal));
+  }
+
+  const icoDown = '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>';
+
+  function rowHTML(it, i){
+    return `
+    <div class="row" style="animation-delay:${i*45}ms">
+      <canvas class="art" data-id="${it.id}" data-pal="${it.pal}"></canvas>
+      <div>
+        <div class="name">${it.name}</div>
+        <div class="desc">${it.desc}</div>
+        <div class="meta mono">.${it.ext} · ${it.mcpe} · ${fmtSize(it.size)}</div>
       </div>
-      <img id="modalImg" class="modal-img" src="" alt="Preview">
-      <p id="modalDesc" style="font-size:0.92rem; color:#c9d1d9;"></p>
-      <div class="changelog-box" id="modalNotes"></div>
-      <a id="modalDownload" href="#" class="btn-download" style="display:block;" download>Download File</a>
-    </div>
-  </div>
+      <button class="dl" data-dl="${it.id}" aria-label="Unduh ${it.name}">${icoDown}</button>
+    </div>`;
+  }
 
-  <footer>
-    &copy; 2026 MCPEVault &bull; Dilindungi Infrastruktur Statis & HTTPS
-  </footer>
+  function featHTML(it){
+    return `
+    <div class="feat">
+      <canvas class="art" data-id="${it.id}" data-pal="${it.pal}"></canvas>
+      <div>
+        <div class="label mono">pilihan minggu ini</div>
+        <div class="name">${it.name}</div>
+        <div class="desc">${it.desc}</div>
+        <button class="btn go" data-dl="${it.id}">${icoDown} Unduh .${it.ext}</button>
+      </div>
+    </div>`;
+  }
 
-  <script>
-    // =====================================================================
-    // DAFTAR DATA ADDON KAMU (Cukup tambah blok baru di dalam kurung siku ini)
-    // =====================================================================
-    const ADDONS = [
-      {
-        id: "tree-capitator-21",
-        title: "Tree Capitator v2.1",
-        category: "Addon",
-        mcVersion: "MCPE 1.21+",
-        size: "120 KB",
-        format: ".MCPACK",
-        image: "1796918821085.jpg",
-        file: "TreeCapitator-v2_1.mcpack",
-        shortDesc: "Tebang satu blok bawah pohon menggunakan kapak, seluruh batang kayu dan daun langsung runtuh otomatis.",
-        installNotes: "<strong>Cara Pasang & Catatan:</strong><br>• Klik tombol Download di bawah.<br>• Buka file hasil unduhan dan pilih <em>Import with Minecraft</em>.<br>• Aktifkan Behavior Pack di pengaturan World (Nyalakan eksperimen jika diperlukan)."
-      }
-      // Contoh cara menambah addon ke-2 nanti (hapus tanda // di depan):
-      // ,{
-      //   id: "player-anim-v1",
-      //   title: "Custom Player Animation v1.0",
-      //   category: "Animasi",
-      //   mcVersion: "MCPE 1.21+",
-      //   size: "850 KB",
-      //   format: ".MCADDON",
-      //   image: "preview-animasi.jpg",
-      //   file: "PlayerAnim-v1.mcaddon",
-      //   shortDesc: "Animasi sendi siku dan lutut realistis lengkap dengan animasi tidur dan memegang senjata.",
-      //   installNotes: "<strong>Cara Pasang:</strong><br>• Aktifkan Resource Pack dan Behavior Pack secara bersamaan."
-      // }
-    ];
+  function render(){
+    const term = state.q.trim().toLowerCase();
+    const list = items.filter(it =>
+      (state.ext==="all" || it.ext===state.ext) &&
+      (!term || (it.name+" "+it.desc).toLowerCase().includes(term))
+    );
+    const browsing = !term && state.ext==="all";
+    const f = items.find(i => i.feat);
+    $("#featBox").innerHTML = (browsing && f) ? featHTML(f) : "";
+    $("#count").textContent = list.length + " pack";
+    $("#list").innerHTML = list.length ? list.map(rowHTML).join("") : '<div class="empty">Tidak ada hasil.</div>';
+    mountArt(document);
+  }
 
-    // =====================================================================
-    // LOGIKA PENCARIAN, FILTER & RENDER (Tidak perlu diubah-ubah)
-    // =====================================================================
-    const grid = document.getElementById("addonGrid");
-    const searchInput = document.getElementById("searchInput");
-    const statsText = document.getElementById("statsText");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    let currentCategory = "Semua";
+  let tt;
+  function toast(m){
+    const t = $("#toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(tt); tt = setTimeout(()=>t.classList.remove("show"), 1800);
+  }
 
-    function renderCards() {
-      const keyword = searchInput.value.toLowerCase().trim();
-      const filtered = ADDONS.filter(item => {
-        const matchCat = currentCategory === "Semua" || item.category === currentCategory;
-        const matchText = item.title.toLowerCase().includes(keyword) ||
-                          item.shortDesc.toLowerCase().includes(keyword) ||
-                          item.category.toLowerCase().includes(keyword);
-        return matchCat && matchText;
-      });
+  $("#q").addEventListener("input", e => {
+    state.q = e.target.value;
+    $("#x").classList.toggle("show", !!state.q);
+    render();
+  });
+  $("#x").addEventListener("click", () => {
+    $("#q").value = ""; state.q = ""; $("#x").classList.remove("show"); render(); $("#q").focus();
+  });
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if(!b) return;
+    state.ext = b.dataset.ext;
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t===b));
+    render();
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-dl]"); if(!b) return;
+    const it = items.find(i => i.id === +b.dataset.dl);
+    if(it.url){ window.location.href = it.url; }
+    else toast("Tautan unduh belum diisi");
+  });
 
-      statsText.textContent = `Menampilkan ${filtered.length} dari ${ADDONS.length} pack`;
-      grid.innerHTML = "";
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color: var(--text-secondary); grid-column: 1/-1; text-align:center; padding: 40px 0;">Tidak ada addon yang cocok dengan pencarianmu.</p>`;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="thumb-wrap">
-            <span class="cat-tag">${item.category}</span>
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
-          </div>
-          <div class="card-body">
-            <div class="meta-row">
-              <span class="mc-ver">${item.mcVersion}</span>
-              <span class="file-size">${item.size}</span>
-            </div>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-desc">${item.shortDesc}</p>
-            <div class="card-actions">
-              <a href="${item.file}" class="btn-download" download="${item.file}">Download ${item.format}</a>
-              <button class="btn-detail" data-id="${item.id}">Detail</button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-
-      document.querySelectorAll(".btn-detail").forEach(btn => {
-        btn.addEventListener("click", () => openModal(btn.dataset.id));
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCategory = btn.dataset.cat;
-        renderCards();
-      });
-    });
-
-    searchInput.addEventListener("input", renderCards);
-
-    // Modal Logic
-    const modal = document.getElementById("detailModal");
-    function openModal(id) {
-      const item = ADDONS.find(a => a.id === id);
-      if (!item) return;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalImg").src = item.image;
-      document.getElementById("modalDesc").textContent = item.shortDesc;
-      document.getElementById("modalNotes").innerHTML = item.installNotes;
-      const dlBtn = document.getElementById("modalDownload");
-      dlBtn.href = item.file;
-      dlBtn.setAttribute("download", item.file);
-      dlBtn.textContent = `Download ${item.format} (${item.size})`;
-      modal.classList.add("open");
-    }
-
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-
-    renderCards();
-  </script>
+  render();
+</script>
 </body>
 </html>
